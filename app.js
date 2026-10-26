@@ -4802,28 +4802,21 @@
             startInlinePlayback();
           }
         },
-        reason === "fatal" ? 2500 : 3500
+        reason === "fatal" ? 2500 : reason === "stall" ? 0 : 3500
       );
     }
 
     function startInlineWatchdog() {
       clearInlineRecovery();
-      state.inline.lastTime = -1;
-      state.inline.stallWatch = setInterval(function () {
-        if (!state.inline.record || !isCurrentInlineSession()) {
-          clearInlineRecovery();
-          return;
-        }
-        if (video.paused || video.seeking || video.readyState < 2) {
-          return;
-        }
-        var now = Math.floor(video.currentTime || 0);
-        if (now === state.inline.lastTime) {
+      state.inline.stallWatch = window.TVNLiveStallWatchdog(
+        video,
+        function () {
+          return !!state.inline.record && isCurrentInlineSession();
+        },
+        function () {
           scheduleInlineReconnect("stall");
-          return;
         }
-        state.inline.lastTime = now;
-      }, 15000);
+      );
     }
 
     function startInlinePlayback() {
@@ -8818,12 +8811,28 @@
           }
           startOverlayPlayback();
         },
-        reason === "fatal" ? 2500 : 3500
+        reason === "fatal" ? 2500 : reason === "stall" ? 0 : 3500
       );
     }
 
     function startOverlayWatchdog() {
       clearOverlayRecovery();
+      if (state.overlay.record && state.overlay.record.view === "live") {
+        state.overlay.stallWatch = window.TVNLiveStallWatchdog(
+          video,
+          function () {
+            return (
+              !!state.overlay.open &&
+              !!state.overlay.record &&
+              state.overlay.record.view === "live"
+            );
+          },
+          function () {
+            scheduleOverlayReconnect("stall");
+          }
+        );
+        return;
+      }
       state.overlay.lastTime = -1;
       state.overlay.stallWatch = setInterval(function () {
         if (!state.overlay.open || !state.overlay.record) {

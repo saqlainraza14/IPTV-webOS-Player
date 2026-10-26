@@ -41,6 +41,7 @@ This app allows you to stream and organize Live TV channels, Movies, and Series 
 iptvnator-webos-clean/
 ├── index.html            # Main Player interface and TV layout shell
 ├── app.js                # Core application logic, state, stream management & player bindings
+├── live-stall-watchdog.js # Recovery watchdog for sustained live stream stalls
 ├── login.html            # Setup, onboarding, and playlist/portal manager
 ├── login.js              # Credentials validation, schema handling, and storage initialization
 ├── style.css             # Remote-friendly TV stylesheet (adapted for 1080p displays)
@@ -54,6 +55,14 @@ iptvnator-webos-clean/
 ├── build.bat             # One-click builder script for Windows
 ├── build.sh              # One-click builder script for macOS/Linux
 └── build/                # Output folder for compiled IPK binaries
+```
+
+## 🧪 Tests
+
+Run the live-stream recovery regression tests with:
+
+```sh
+node tests/live-stall-watchdog.test.js
 ```
 
 ## 📦 How to Build the App

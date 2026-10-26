@@ -3130,6 +3130,7 @@ body.tvn-density-premium .grid-pane .poster-card {
 .source-menu .source-subline {
   display: inline-block;
   margin-top: 0;
+  margin-left: auto;
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
   font-size: 13px;
@@ -3137,6 +3138,7 @@ body.tvn-density-premium .grid-pane .poster-card {
   color: #acb9ce;
   letter-spacing: 0.2px;
   text-align: right;
+  white-space: nowrap;
 }
 
 .overlay-player {
